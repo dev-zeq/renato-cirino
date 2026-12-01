@@ -20,3 +20,10 @@ Sete JPGs recebidos, inspecionados e copiados com nomes descritivos para assets/
 - Instalação de dependências e build não foram concluídos porque o ambiente não conseguiu resolver registry.npmjs.org. Sintaxe de data.js e copy-assets.mjs verificada com node --check; interface JSX, visual e fluxos completos ainda precisam de testes. Sem package-lock enquanto a instalação não for concluída.
 - Próximas etapas: instalar dependências em ambiente com acesso à internet; validar build, imagens e visual em telas grandes e pequenas; criar as duas contas Auth e autorizar seus UUIDs; testar login, edições, rascunhos e restrição de acesso; configurar URL e chave publicável Supabase; revisar dados e autorização das fotos; só então concluir Cloudflare Pages e associar domínio.
 - O Notion não aceitou atualizar o planejamento porque o espaço atingiu o limite de blocos do plano gratuito.
+
+## 01/12/2026 — Primeira V2 no ar
+
+- A pedido de Ezequiel, a nova versão foi integrada à main e publicada na Cloudflare Pages: https://renato-cirino.pages.dev/ . Projeto conectado ao Supabase com chave publicável e implantação automática pela main.
+- A Cloudflare concluiu o build e a implantação; página inicial, foto principal e filtro por ano foram conferidos no navegador. O endereço /admin exibe a tela de login; o fluxo autenticado ainda não foi testado, pois as duas contas administrativas ainda precisam ser criadas e autorizadas.
+- O domínio renatocirino.com.br ainda aguarda a conclusão da transferência/propagação de DNS; a Cloudflare não permitiu associá-lo ao Pages até a ativação da zona. Repetir a vinculação após ativação; verificar certificado e acesso com e sem www.
+- As fotos atuais são provisórias. A Fibra Sports não é patrocinadora atual; não incluí-la na lista de parceiros. O usuário concordou em manter por enquanto fotos históricas com o uniforme.
