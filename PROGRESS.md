@@ -1,7 +1,22 @@
 # Progresso — Renato Cirino
-
 ## 01/10/2026 — Base V1
-Versão original: HTML/CSS/JS estático, com conquistas, resultados e fotos provisórias. Consulte a main para o histórico completo.
+Concluído: estrutura HTML/CSS/JS, visual esportivo escuro com verde-lima, hero gráfico, apresentação, conquistas, resultados com filtro por ano, parceiro Fibra Sports em texto, contato pelo Instagram, favicon e acessibilidade básica.
+Fonte: planejamento do Notion. Nenhum tempo incerto foi incluído como recorde pessoal.
+Pendências: fotografias reais/originais, logo oficial do patrocinador, história pessoal, treinador/equipe, recordes pessoais confirmados, galeria, domínio e publicação no GitHub Pages.
+Publicação: ainda não configurada. Código inicial pronto para revisão.
+Verificações: sintaxe JS, filtros de todos os anos/contagem, arquivos locais, IDs únicos e âncoras aprovados. Validação visual mobile/desktop pendente: o ambiente não possui navegador instalado.
 
-## 01/12/2026 — V2 em desenvolvimento
-Projeto dedicado Supabase criado na organização da Bruna; dados existentes carregados e tabelas protegidas com RLS. A branch feat/renato-v2 contém a proposta React/Vite com painel de perfil, resultados, galeria e parceiros. Ainda não publicar: faltam instalação das dependências, validação visual e funcional, contas autorizadas e revisão das fotos. O ambiente de desenvolvimento não conseguiu acessar o registro npm. A main foi preservada.
+## 01/10/2026 — Fotos temporárias
+Sete JPGs recebidos, inspecionados e copiados com nomes descritivos para assets/images, sem alterar os originais. Foto com roda-gigante no hero; seis fotos na galeria, incluindo Ezequiel filmando com gimbal. Galeria abre os arquivos completos; carregamento lazy, dimensões e textos alternativos. Arte Rio do Rastro preservada integralmente. Fotos originais/autorização e logo oficial seguem pendentes. Publicação GitHub Pages e validação visual seguem pendentes.
+
+## 01/12/2026 — Domínio e V2 em desenvolvimento
+
+- Domínio renatocirino.com.br registrado no Registro.br, com expiração em 01/12/2027. Zona criada no plano gratuito da Cloudflare; servidores de nomes trocados no Registro.br. A ativação/propagação ainda precisa ser confirmada.
+- Cloudflare Pages: repositório dev-zeq/renato-cirino selecionado; criação e implantação do projeto ainda pendentes. Não publicar a versão anterior automaticamente; combinar a publicação da V2 após revisão.
+- Criado o projeto Supabase dedicado renato-cirino na organização escolhida da Bruna, região sa-east-1. O banco contém perfil, sete resultados, seis itens de galeria, parceiros e lista de administradores; fotos são provisórias e devem ter autorização confirmada.
+- Tabelas com RLS ativo: leitura pública dos itens publicados; escrita restrita à lista de administradores. Testado: leitura anônima de sete resultados e nenhuma alteração por usuário não autorizado. Verificador de segurança do Supabase sem alertas no momento da consulta.
+- Branch feat/renato-v2 contém a implementação inicial React/Vite do site e do painel para editar perfil, resultados, galeria e parceiros, com login Supabase. A main original está preservada.
+- Os e-mails dos dois administradores foram informados na conversa; contas Auth ainda não foram criadas ou autorizadas no banco. Nenhuma senha foi configurada e o painel ainda não está disponível.
+- Instalação de dependências e build não foram concluídos porque o ambiente não conseguiu resolver registry.npmjs.org. Sintaxe de data.js e copy-assets.mjs verificada com node --check; interface JSX, visual e fluxos completos ainda precisam de testes. Sem package-lock enquanto a instalação não for concluída.
+- Próximas etapas: instalar dependências em ambiente com acesso à internet; validar build, imagens e visual em telas grandes e pequenas; criar as duas contas Auth e autorizar seus UUIDs; testar login, edições, rascunhos e restrição de acesso; configurar URL e chave publicável Supabase; revisar dados e autorização das fotos; só então concluir Cloudflare Pages e associar domínio.
+- O Notion não aceitou atualizar o planejamento porque o espaço atingiu o limite de blocos do plano gratuito.
