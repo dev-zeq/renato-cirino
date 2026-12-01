@@ -11,7 +11,6 @@ import {
   Trophy,
   X
 } from 'lucide-react';
-import { highlights } from './data';
 import './site.css';
 
 const img = '/assets/images/';
@@ -161,7 +160,7 @@ export default function Site({ profile, results, photos, partners }) {
 
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [photos, partners, results]);
 
   const years = useMemo(
     () => ['todos', ...Array.from(new Set(results.map((x) => String(x.year)))).sort((a, b) => Number(b) - Number(a))],
@@ -183,6 +182,13 @@ export default function Site({ profile, results, photos, partners }) {
     });
     return { total: results.length, wins, podiums };
   }, [results]);
+
+  const rioWins = useMemo(() => results
+    .filter((r) => r.event === 'Rio do Rastro Marathon' && parseInt(String(r.position), 10) === 1)
+    .sort((a, b) => Number(a.year) - Number(b.year)), [results]);
+  const highlightCards = useMemo(() => results
+    .filter((r) => r.event !== 'Rio do Rastro Marathon')
+    .slice(0, 4), [results]);
 
   function openLightbox(index) {
     setLightboxIndex(index);
@@ -273,7 +279,7 @@ export default function Site({ profile, results, photos, partners }) {
                   <em>CIRINO</em>
                   <span className="s-period">.</span>
                 </h1>
-                <p className="s-hero-credential">Bicampeão da Rio do Rastro Marathon · 42 km</p>
+                <p className="s-hero-credential">{rioWins.length ? `${rioWins.length}× campeão da Rio do Rastro Marathon` : 'Maratonista de Itapema / SC'}</p>
                 <p className="s-hero-intro">{profile.headline}</p>
                 <div className="s-hero-actions">
                   <a className="s-btn s-btn-lime" href="#resultados">
@@ -296,7 +302,7 @@ export default function Site({ profile, results, photos, partners }) {
               />
               <div className="s-hero-media-grad" aria-hidden="true" />
               <div className="s-bib-badge">
-                <span className="s-mono">42 KM · 2× CAMPEÃO RIO DO RASTRO</span>
+                <span className="s-mono">{rioWins.length ? `${rioWins.length}× CAMPEÃO RIO DO RASTRO` : 'CORRIDA DE RUA · ITAPEMA / SC'}</span>
               </div>
             </div>
           </div>
@@ -304,25 +310,16 @@ export default function Site({ profile, results, photos, partners }) {
           <div className="s-metrics-bar">
             <div className="s-shell s-metrics-grid">
               <div className="s-metric">
-                <strong className="s-metric-val">2×</strong>
-                <div>
-                  <span className="s-metric-title">Campeão Rio do Rastro Marathon</span>
-                  <span className="s-mono s-metric-sub">42 km (2025, 2026) · tempo em prova</span>
-                </div>
+                <strong className="s-metric-val">{stats.total}</strong>
+                <div><span className="s-metric-title">Resultados cadastrados</span><span className="s-mono s-metric-sub">PROVAS REGISTRADAS NO SITE</span></div>
               </div>
               <div className="s-metric">
-                <strong className="s-metric-val s-num">2h33min37s</strong>
-                <div>
-                  <span className="s-metric-title">Maratona de Blumenau</span>
-                  <span className="s-mono s-metric-sub">42 km · 2024 · tempo em prova</span>
-                </div>
+                <strong className="s-metric-val">{stats.wins}</strong>
+                <div><span className="s-metric-title">Vitórias registradas</span><span className="s-mono s-metric-sub">ENTRE OS RESULTADOS CADASTRADOS</span></div>
               </div>
               <div className="s-metric">
-                <strong className="s-metric-val s-num">1h09min28s</strong>
-                <div>
-                  <span className="s-metric-title">Meia Maratona de Pomerode</span>
-                  <span className="s-mono s-metric-sub">21 km · 2024 · tempo em prova</span>
-                </div>
+                <strong className="s-metric-val">{stats.podiums}</strong>
+                <div><span className="s-metric-title">Pódios registrados</span><span className="s-mono s-metric-sub">ENTRE OS RESULTADOS CADASTRADOS</span></div>
               </div>
             </div>
           </div>
@@ -416,7 +413,7 @@ export default function Site({ profile, results, photos, partners }) {
             </div>
 
             <div className="s-highlights-grid">
-              <article className="s-highlight-featured s-topo s-reveal">
+              {rioWins.length > 0 && <article className="s-highlight-featured s-topo s-reveal">
                 <svg
                   className="s-mountain-svg"
                   viewBox="0 0 420 200"
@@ -437,27 +434,27 @@ export default function Site({ profile, results, photos, partners }) {
                 </svg>
 
                 <div className="s-featured-top">
-                  <span className="s-mono s-featured-sub">{highlights.featured.subtitle}</span>
-                  <strong className="s-featured-badge">{highlights.featured.badge}</strong>
+                  <span className="s-mono s-featured-sub">VITÓRIAS · RIO DO RASTRO</span>
+                  <strong className="s-featured-badge">{rioWins.length}×</strong>
                 </div>
 
                 <div className="s-featured-bottom">
-                  <h3>{highlights.featured.title}</h3>
+                  <h3>Rio do Rastro Marathon</h3>
                   <div className="s-featured-times">
-                    {highlights.featured.times.map((item) => (
-                      <div key={item.year} className="s-featured-time-row">
+                    {rioWins.map((item) => (
+                      <div key={item.id} className="s-featured-time-row">
                         <span className="s-mono">{item.year}</span>
                         <strong className="s-num">{item.time}</strong>
                       </div>
                     ))}
                   </div>
                 </div>
-              </article>
+              </article>}
 
               <div className="s-highlights-cards">
-                {highlights.cards.map((card) => (
+                {highlightCards.map((card) => (
                   <article key={card.id} className="s-highlight-card s-reveal">
-                    <span className="s-mono s-card-meta">{card.meta}</span>
+                    <span className="s-mono s-card-meta">{card.distance} · {card.year}</span>
                     <strong className="s-card-pos">{card.position}</strong>
                     <h3>{card.event}</h3>
                     <div className="s-card-foot">
